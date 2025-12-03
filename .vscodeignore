@@ -1,0 +1,16 @@
+
+**/node_modules
+src/
+webview-ui/
+.vscode/
+.vscode-test/
+.git/
+.gitignore
+*.tsbuildinfo
+tsconfig.json
+yarn.lock
+.yarn/
+.yarnrc.yml
+.pnp.*
+**/*.test.ts
+**/*.spec.ts

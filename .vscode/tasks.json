@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "watch",
+      "type": "npm",
+      "script": "watch",
+      "problemMatcher": "$tsc-watch",
+      "isBackground": true
+    },
+    {
+      "label": "watch:esbuild",
+      "type": "npm",
+      "script": "watch:esbuild",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "watch:tsc",
+      "type": "npm",
+      "script": "watch:tsc",
+      "isBackground": true,
+      "problemMatcher": "$tsc-watch"
+    },
+    {
+      "type": "npm",
+      "script": "check-types",
+      "problemMatcher": [],
+      "label": "npm: check-types",
+      "detail": "tsc --noEmit"
+    },
+    {
+      "type": "npm",
+      "script": "compile",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "npm: compile",
+      "detail": "yarn run check-types && yarn run lint && node esbuild.js"
+    }
+  ]
+}

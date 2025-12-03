@@ -1,0 +1,79 @@
+{
+  "name": "mrs-git-helper",
+  "displayName": "Mrs. Git Helper",
+  "description": "Streamline your GitLab workflow by creating issues, branches, and merge requests directly within VS Code.",
+  "version": "0.0.22",
+  "license": "MIT",
+  "publisher": "phuongtran809",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phuongtran809/mrs-git-helper.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:mrs-git-helper.open"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mrs-git-helper.open",
+        "title": "Open Mrs. Git Helper",
+        "icon": "resources/git-icon.svg"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "mrs-git-helper.open",
+          "when": "true"
+        }
+      ]
+    },
+    "activitybar/view/title": [
+      {
+        "command": "mrs-git-helper.open",
+        "group": "navigation@1"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "yarn run package",
+    "compile": "yarn run check-types && yarn run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "yarn run check-types && yarn run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "yarn run compile-tests && yarn run compile && yarn run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/node-fetch": "^2.6.13",
+    "@types/vscode": "^1.105.0",
+    "@typescript-eslint/eslint-plugin": "^8.45.0",
+    "@typescript-eslint/parser": "^8.45.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.25.12",
+    "eslint": "^9.36.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@gitbeaker/node": "^35.8.1",
+    "node-fetch": "^2.7.0",
+    "simple-git": "^3.30.0"
+  }
+}
